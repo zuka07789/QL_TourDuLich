@@ -1,0 +1,300 @@
+﻿<UserControl x:Class="Tour.View.Staff.UC_DatTour"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="clr-namespace:Tour.ViewModel">
+             
+    <UserControl.DataContext>
+        <vm:DatTourViewModel/>
+    </UserControl.DataContext>
+
+    <UserControl.Resources>
+        <Style x:Key="FormBtn" TargetType="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#4A6A8A"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+        <Style x:Key="InputBox" TargetType="Border">
+            <Setter Property="Background" Value="#F5F7FA"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+        </Style>
+        <Style x:Key="TxtInput" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+        <Style x:Key="SummaryRow" TargetType="Grid">
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- Form nhập -->
+            <ColumnDefinition Width="*"/>
+            <!-- Tóm tắt đơn -->
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== CỘT TRÁI: Form nhập liệu ===== -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto"
+                  Margin="0,0,12,0">
+            <StackPanel>
+
+                <!-- Section 1: Chọn Tour -->
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="1. Chọn Tour" FontSize="15" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI" Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Tour" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox ItemsSource="{Binding DsTour}"
+                              SelectedItem="{Binding TourDuocChon}"
+                              DisplayMemberPath="TenTour"
+                              Height="36" FontSize="13" FontFamily="Segoe UI"
+                              Margin="0,0,0,14" Padding="10,0"/>
+
+                        <!-- Thông tin tour được chọn -->
+                        <Border Background="#F0F7FF" CornerRadius="8" Padding="14,12"
+                            Visibility="{Binding HienThiThongTinTour}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Điểm đến" FontSize="11" Foreground="#7A8FA8"
+                                           FontFamily="Segoe UI"/>
+                                    <TextBlock Text="{Binding TourDuocChon.DiemDen}" FontSize="13"
+                                           FontWeight="SemiBold" Foreground="#1A2B3C"
+                                           FontFamily="Segoe UI" Margin="0,2,0,8"/>
+                                    <TextBlock Text="Ngày khởi hành" FontSize="11"
+                                           Foreground="#7A8FA8" FontFamily="Segoe UI"/>
+                                    <TextBlock Text="{Binding TourDuocChon.NgayKhoiHanh, StringFormat=dd/MM/yyyy}"
+                                           FontSize="13" FontWeight="SemiBold" Foreground="#1A2B3C"
+                                           FontFamily="Segoe UI" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Giá người lớn" FontSize="11" Foreground="#7A8FA8"
+                                           FontFamily="Segoe UI"/>
+                                    <TextBlock Text="{Binding TourDuocChon.GiaNguoiLon, StringFormat={}{0:N0} đ}"
+                                           FontSize="13" FontWeight="SemiBold" Foreground="#1A2B3C"
+                                           FontFamily="Segoe UI" Margin="0,2,0,8"/>
+                                    <TextBlock Text="Giá trẻ em" FontSize="11" Foreground="#7A8FA8"
+                                           FontFamily="Segoe UI"/>
+                                    <TextBlock Text="{Binding TourDuocChon.GiaTreEm, StringFormat={}{0:N0} đ}"
+                                           FontSize="13" FontWeight="SemiBold" Foreground="#1A2B3C"
+                                           FontFamily="Segoe UI" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Section 2: Thông tin khách hàng -->
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="2. Thông tin khách hàng" FontSize="15" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI" Margin="0,0,0,16"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Họ và tên khách hàng *" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding TenKhachHang, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+
+                                <TextBlock Text="Số điện thoại *" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding SoDienThoai, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+
+                                <TextBlock Text="Email" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="CCCD / Hộ chiếu" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding CCCD, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+
+                                <TextBlock Text="Địa chỉ" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding DiaChi, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+
+                                <TextBlock Text="Ngày đặt tour" Style="{StaticResource FieldLabel}"/>
+                                <DatePicker SelectedDate="{Binding NgayDat}"
+                                        Height="36" FontSize="13" Margin="0,0,0,14"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Section 3: Số lượng -->
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="3. Số lượng hành khách" FontSize="15" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI" Margin="0,0,0,16"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Người lớn *" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding SoNguoiLon, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Trẻ em" Style="{StaticResource FieldLabel}"/>
+                                <Border Style="{StaticResource InputBox}">
+                                    <TextBox Text="{Binding SoTreEm, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource TxtInput}"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Ghi chú" Style="{StaticResource FieldLabel}"/>
+                        <Border Background="#F5F7FA" CornerRadius="8" Height="70" Margin="0,0,0,0">
+                            <TextBox Text="{Binding GhiChu, UpdateSourceTrigger=PropertyChanged}"
+                                 BorderThickness="0" Background="Transparent"
+                                 Padding="10,8" FontSize="13" FontFamily="Segoe UI"
+                                 TextWrapping="Wrap" AcceptsReturn="True"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== CỘT PHẢI: Tóm tắt đơn đặt ===== -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" CornerRadius="12" Padding="20" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Tóm tắt đơn đặt" FontSize="15" FontWeight="Bold"
+                           Foreground="#1A2B3C" FontFamily="Segoe UI" Margin="0,0,0,20"/>
+
+                    <!-- Tour -->
+                    <TextBlock Text="THÔNG TIN TOUR" FontSize="10" FontWeight="SemiBold"
+                           Foreground="#7A8FA8" FontFamily="Segoe UI" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding TourDuocChon.TenTour, FallbackValue='Chưa chọn tour'}"
+                           FontSize="13" FontWeight="SemiBold" Foreground="#1A2B3C"
+                           FontFamily="Segoe UI" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding TourDuocChon.DiemDen, StringFormat='📍 {0}'}"
+                           FontSize="12" Foreground="#7A8FA8" FontFamily="Segoe UI" Margin="0,0,0,16"/>
+
+                    <Separator Background="#F0F4F8" Margin="0,0,0,16"/>
+
+                    <!-- Chi tiết tính tiền -->
+                    <TextBlock Text="CHI TIẾT TÍNH TIỀN" FontSize="10" FontWeight="SemiBold"
+                           Foreground="#7A8FA8" FontFamily="Segoe UI" Margin="0,0,0,10"/>
+
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="{Binding SoNguoiLon, StringFormat='Người lớn (x{0})'}"
+                               FontSize="13" Foreground="#4A6A8A" FontFamily="Segoe UI"/>
+                        <TextBlock Text="{Binding TienNguoiLon, StringFormat={}{0:N0} đ}"
+                               FontSize="13" Foreground="#1A2B3C" FontFamily="Segoe UI"
+                               HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="{Binding SoTreEm, StringFormat='Trẻ em (x{0})'}"
+                               FontSize="13" Foreground="#4A6A8A" FontFamily="Segoe UI"/>
+                        <TextBlock Text="{Binding TienTreEm, StringFormat={}{0:N0} đ}"
+                               FontSize="13" Foreground="#1A2B3C" FontFamily="Segoe UI"
+                               HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <Separator Background="#F0F4F8" Margin="0,10,0,10"/>
+
+                    <!-- Tổng tiền -->
+                    <Grid>
+                        <TextBlock Text="TỔNG TIỀN" FontSize="13" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI"/>
+                        <TextBlock Text="{Binding TongTien, StringFormat={}{0:N0} đ}"
+                               FontSize="18" FontWeight="Bold" Foreground="#4A90D9"
+                               FontFamily="Segoe UI" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <Separator Background="#F0F4F8" Margin="0,16,0,16"/>
+
+                    <!-- Thông báo lỗi -->
+                    <TextBlock Text="{Binding LoiNhapLieu}"
+                           FontSize="12" Foreground="#B91C1C"
+                           FontFamily="Segoe UI" TextWrapping="Wrap"
+                           Margin="0,0,0,10" Visibility="{Binding HienThiLoi}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Nút xác nhận -->
+            <StackPanel Grid.Row="1">
+                <Button Content="✔  Xác nhận đặt Tour"
+                    Style="{StaticResource FormBtn}"
+                    Background="#4A90D9" Foreground="White"
+                    Padding="0" Margin="0,0,0,8"
+                    Command="{Binding XacNhanDatTourCommand}"/>
+                <Button Content="🔄  Làm mới form"
+                    Style="{StaticResource FormBtn}"
+                    Background="#F0F4F8" Foreground="#4A6A8A"
+                    Padding="0"
+                    Command="{Binding LamMoiFormCommand}"/>
+
+                <!-- Thông báo thành công -->
+                <Border Background="#DCFCE7" CornerRadius="8" Padding="12,10"
+                    Margin="0,10,0,0" Visibility="{Binding HienThiThanhCong}">
+                    <TextBlock Text="{Binding ThongBaoThanhCong}"
+                           FontSize="13" Foreground="#166534"
+                           FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,294 @@
+﻿<Window x:Class="Tour.View.Login.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Tour.ViewModel"
+        Title="Đăng nhập - TourManager"
+        Height="560" Width="900"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.DataContext>
+        <vm:LoginViewModel/>
+    </Window.DataContext>
+
+    <!-- Bắt phím Enter để đăng nhập -->
+    <Window.InputBindings>
+        <KeyBinding Key="Enter" Command="{Binding DangNhapCommand}"/>
+    </Window.InputBindings>
+
+    <Border CornerRadius="16" ClipToBounds="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Cột trái: banner -->
+                <ColumnDefinition Width="380"/>
+                <!-- Cột phải: form -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== BANNER TRÁI ===== -->
+            <Border Grid.Column="0" Background="#0F2940">
+                <Grid>
+                    <!-- Decorative circles -->
+                    <Ellipse Width="280" Height="280" Fill="#1E3A5F"
+                             HorizontalAlignment="Right" VerticalAlignment="Top"
+                             Margin="0,-80,-60,0"/>
+                    <Ellipse Width="200" Height="200" Fill="#1A3350"
+                             HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                             Margin="-40,0,0,-60"/>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="40,0">
+                        <!-- Logo -->
+                        <Border Width="72" Height="72" CornerRadius="20"
+                                Background="#4A90D9" HorizontalAlignment="Center"
+                                Margin="0,0,0,24">
+                            <TextBlock Text="✈" FontSize="36"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="White"/>
+                        </Border>
+
+                        <TextBlock Text="TourManager" Foreground="White"
+                                   FontSize="26" FontWeight="Bold"
+                                   FontFamily="Segoe UI"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Phần mềm Quản lý&#10;Tour Du lịch"
+                                   Foreground="#7AAAC8"
+                                   FontSize="14" FontFamily="Segoe UI"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   LineHeight="22"
+                                   Margin="0,0,0,40"/>
+
+                        <!-- Features -->
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Width="28" Height="28" CornerRadius="8"
+                                        Background="#1E3A5F">
+                                    <TextBlock Text="✓" Foreground="#4A90D9"
+                                               FontSize="13" FontWeight="Bold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Quản lý tour - nhân viên"
+                                           Foreground="#7AAAC8" FontSize="13"
+                                           FontFamily="Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Width="28" Height="28" CornerRadius="8"
+                                        Background="#1E3A5F">
+                                    <TextBlock Text="✓" Foreground="#4A90D9"
+                                               FontSize="13" FontWeight="Bold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Đặt tour - thanh toán"
+                                           Foreground="#7AAAC8" FontSize="13"
+                                           FontFamily="Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="28" Height="28" CornerRadius="8"
+                                        Background="#1E3A5F">
+                                    <TextBlock Text="✓" Foreground="#4A90D9"
+                                               FontSize="13" FontWeight="Bold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Thống kê doanh thu"
+                                           Foreground="#7AAAC8" FontSize="13"
+                                           FontFamily="Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Margin="10,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ===== FORM ĐĂNG NHẬP PHẢI ===== -->
+            <Border Grid.Column="1" Background="White">
+                <Grid>
+                    <!-- Nút đóng -->
+                    <Button Content="✕" HorizontalAlignment="Right"
+                            VerticalAlignment="Top" Margin="0,16,16,0"
+                            Width="32" Height="32"
+                            Background="#F5F7FA" Foreground="#7A8FA8"
+                            BorderThickness="0" Cursor="Hand"
+                            FontSize="12"
+                            Click="btnClose_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="8">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Form content -->
+                    <StackPanel VerticalAlignment="Center" Margin="50,0">
+
+                        <TextBlock Text="Chào mừng trở lại 👋"
+                                   FontSize="22" FontWeight="Bold"
+                                   Foreground="#1A2B3C" FontFamily="Segoe UI"
+                                   Margin="0,0,0,6"/>
+                        <TextBlock Text="Đăng nhập để tiếp tục sử dụng hệ thống"
+                                   FontSize="13" Foreground="#7A8FA8"
+                                   FontFamily="Segoe UI" Margin="0,0,0,36"/>
+
+                        <!-- Tên đăng nhập -->
+                        <TextBlock Text="Tên đăng nhập" FontSize="12"
+                                   FontWeight="SemiBold" Foreground="#4A6A8A"
+                                   FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10"
+                                Height="44" Margin="0,0,0,4">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TenDangNhapFocused}" Value="True">
+                                            <Setter Property="Background" Value="#EBF4FF"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="👤" FontSize="16"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                <TextBox Grid.Column="1"
+                                         Text="{Binding TenDangNhap, UpdateSourceTrigger=PropertyChanged}"
+                                         BorderThickness="0" Background="Transparent"
+                                         VerticalContentAlignment="Center"
+                                         FontSize="14" FontFamily="Segoe UI"
+                                         Foreground="#1A2B3C"
+                                         x:Name="txtUsername"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Thông báo lỗi username -->
+                        <TextBlock Text="{Binding LoiTenDangNhap}"
+                                   FontSize="11" Foreground="#B91C1C"
+                                   FontFamily="Segoe UI" Margin="4,0,0,12"
+                                   Visibility="{Binding HienLoiTenDangNhap}"/>
+
+                        <!-- Mật khẩu -->
+                        <TextBlock Text="Mật khẩu" FontSize="12"
+                                   FontWeight="SemiBold" Foreground="#4A6A8A"
+                                   FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                        <Border Background="#F5F7FA" CornerRadius="10"
+                                Height="44" Margin="0,0,0,4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="44"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🔒" FontSize="16"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                <!-- PasswordBox (không bind trực tiếp được, dùng code-behind) -->
+                                <PasswordBox Grid.Column="1"
+                                             x:Name="txtPassword"
+                                             BorderThickness="0" Background="Transparent"
+                                             VerticalContentAlignment="Center"
+                                             FontSize="14" FontFamily="Segoe UI"
+                                             Foreground="#1A2B3C"
+                                             PasswordChanged="txtPassword_PasswordChanged"/>
+                                <!-- Nút hiện/ẩn mật khẩu -->
+                                <Button Grid.Column="2" x:Name="btnShowPass"
+                                        Content="👁" FontSize="14"
+                                        Background="Transparent" BorderThickness="0"
+                                        Cursor="Hand" Foreground="#7A8FA8"
+                                        Click="btnShowPass_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Thông báo lỗi password -->
+                        <TextBlock Text="{Binding LoiMatKhau}"
+                                   FontSize="11" Foreground="#B91C1C"
+                                   FontFamily="Segoe UI" Margin="4,0,0,4"
+                                   Visibility="{Binding HienLoiMatKhau}"/>
+
+                        <!-- Ghi nhớ đăng nhập -->
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,24">
+                            <CheckBox IsChecked="{Binding GhiNhoTaiKhoan}"
+                                      VerticalAlignment="Center"/>
+                            <TextBlock Text="Ghi nhớ tài khoản"
+                                       FontSize="13" Foreground="#4A6A8A"
+                                       FontFamily="Segoe UI"
+                                       VerticalAlignment="Center"
+                                       Margin="8,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- Thông báo lỗi đăng nhập tổng -->
+                        <Border Background="#FEE2E2" CornerRadius="8"
+                                Padding="12,10" Margin="0,0,0,16"
+                                Visibility="{Binding HienLoiDangNhap}">
+                            <TextBlock Text="{Binding LoiDangNhap}"
+                                       FontSize="13" Foreground="#B91C1C"
+                                       FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <!-- Nút đăng nhập -->
+                        <Button Height="46" FontSize="14" FontWeight="SemiBold"
+                                FontFamily="Segoe UI"
+                                Foreground="White" BorderThickness="0"
+                                Cursor="Hand"
+                                Command="{Binding DangNhapCommand}"
+                                IsEnabled="{Binding KhongDangXuLy}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border CornerRadius="12">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#4A90D9"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsEnabled,
+                                                        RelativeSource={RelativeSource AncestorType=Button}}"
+                                                                 Value="False">
+                                                        <Setter Property="Background" Value="#B0C8E8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <StackPanel Orientation="Horizontal">
+                                <!-- Loading spinner khi đang xử lý -->
+                                <TextBlock Text="⏳ " FontSize="14"
+                                           Visibility="{Binding HienThiLoading}"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding NhanDangNhap}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Version -->
+                        <TextBlock Text="v1.0.0 · Công nghệ .NET · WPF MVVM"
+                                   FontSize="11" Foreground="#C0CDD8"
+                                   FontFamily="Segoe UI"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,24,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

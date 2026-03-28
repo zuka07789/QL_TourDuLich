@@ -1,0 +1,210 @@
+﻿<UserControl x:Class="Tour.View.Manage.UC_ThongKeDoanhThu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Tour.ViewModel">
+              
+    <UserControl.DataContext>
+        <vm:ThongKeDoanhThuViewModel/>
+    </UserControl.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Cards KPI -->
+            <RowDefinition Height="Auto"/>
+            <!-- Bộ lọc -->
+            <RowDefinition Height="*"/>
+            <!-- Bảng chi tiết -->
+        </Grid.RowDefinitions>
+
+        <!-- ===== 4 CARDS KPI ===== -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tổng doanh thu -->
+            <Border Grid.Column="0" Background="White" CornerRadius="12"
+                    Padding="20,16" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="💰" FontSize="24" Margin="0,0,0,8"/>
+                    <TextBlock Text="Tổng doanh thu" FontSize="11" Foreground="#7A8FA8"
+                               FontFamily="Segoe UI" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding TongDoanhThu, StringFormat={}{0:N0} đ}"
+                               FontSize="18" FontWeight="Bold" Foreground="#4A90D9"
+                               FontFamily="Segoe UI"/>
+                    <TextBlock Text="{Binding TangTruongDoanhThu, StringFormat='▲ {0:N0}% so tháng trước'}"
+                               FontSize="11" Foreground="#166534" FontFamily="Segoe UI" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Tổng phiếu đặt -->
+            <Border Grid.Column="1" Background="White" CornerRadius="12"
+                    Padding="20,16" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="📋" FontSize="24" Margin="0,0,0,8"/>
+                    <TextBlock Text="Tổng phiếu đặt" FontSize="11" Foreground="#7A8FA8"
+                               FontFamily="Segoe UI" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding TongPhieuDat}" FontSize="28" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI"/>
+                    <TextBlock Text="phiếu trong tháng" FontSize="11" Foreground="#7A8FA8"
+                               FontFamily="Segoe UI" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Tour bán chạy nhất -->
+            <Border Grid.Column="2" Background="White" CornerRadius="12"
+                    Padding="20,16" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="🏆" FontSize="24" Margin="0,0,0,8"/>
+                    <TextBlock Text="Tour bán chạy nhất" FontSize="11" Foreground="#7A8FA8"
+                               FontFamily="Segoe UI" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding TourBanChay}" FontSize="13" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding SoPhieuTourBanChay, StringFormat='{}{0} phiếu'}"
+                               FontSize="11" Foreground="#7A8FA8" FontFamily="Segoe UI" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Khách hàng mới -->
+            <Border Grid.Column="3" Background="White" CornerRadius="12"
+                    Padding="20,16">
+                <StackPanel>
+                    <TextBlock Text="🙍" FontSize="24" Margin="0,0,0,8"/>
+                    <TextBlock Text="Khách hàng mới" FontSize="11" Foreground="#7A8FA8"
+                               FontFamily="Segoe UI" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding KhachHangMoi}" FontSize="28" FontWeight="Bold"
+                               Foreground="#1A2B3C" FontFamily="Segoe UI"/>
+                    <TextBlock Text="trong tháng" FontSize="11" Foreground="#7A8FA8"
+                               FontFamily="Segoe UI" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ===== BỘ LỌC THỜI GIAN ===== -->
+        <Border Grid.Row="1" Background="White" CornerRadius="12"
+                Padding="16,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Thống kê theo:" FontSize="13"
+                           Foreground="#4A6A8A" FontFamily="Segoe UI"
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+                <ComboBox Grid.Column="1" Height="36" Margin="0,0,10,0"
+                          FontSize="13" FontFamily="Segoe UI" Padding="10,0"
+                          ItemsSource="{Binding DsNam}"
+                          SelectedItem="{Binding NamChon}"/>
+
+                <ComboBox Grid.Column="2" Height="36" Margin="0,0,10,0"
+                          FontSize="13" FontFamily="Segoe UI" Padding="10,0"
+                          ItemsSource="{Binding DsThang}"
+                          SelectedItem="{Binding ThangChon}"/>
+
+                <Button Grid.Column="3" Content="Xem thống kê" Height="36" Padding="16,0"
+                        Background="#4A90D9" Foreground="White"
+                        FontSize="13" FontFamily="Segoe UI"
+                        BorderThickness="0" Cursor="Hand"
+                        Command="{Binding XemThongKeCommand}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- ===== BẢNG THỐNG KÊ THEO TOUR ===== -->
+        <Border Grid.Row="2" Background="White" CornerRadius="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Padding="20,14,20,10"
+                        BorderBrush="#F0F4F8" BorderThickness="0,0,0,1">
+                    <TextBlock Text="Chi tiết doanh thu theo Tour" FontSize="14"
+                               FontWeight="Bold" Foreground="#1A2B3C" FontFamily="Segoe UI"/>
+                </Border>
+
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding DsThongKeTour}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#F0F4F8"
+                          BorderThickness="0"
+                          RowHeight="44"
+                          FontFamily="Segoe UI" FontSize="13">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F8FAFC"/>
+                            <Setter Property="Foreground" Value="#4A6A8A"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="Padding" Value="12,0"/>
+                            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="12,0"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Padding="{TemplateBinding Padding}"
+                                                Background="{TemplateBinding Background}">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#EBF4FF"/>
+                                    <Setter Property="Foreground" Value="#1A2B3C"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Tên Tour" Binding="{Binding TenTour}" Width="*"/>
+                        <DataGridTextColumn Header="Số phiếu đặt" Binding="{Binding SoPhieu}" Width="110"/>
+                        <DataGridTextColumn Header="Tổng khách" Binding="{Binding TongKhach}" Width="100"/>
+                        <DataGridTextColumn Header="Doanh thu" Binding="{Binding DoanhThu, StringFormat=N0}" Width="130"/>
+                        <!-- Thanh progress doanh thu -->
+                        <DataGridTemplateColumn Header="Tỉ lệ" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="12,8">
+                                        <Border Background="#F0F4F8" CornerRadius="4" Height="8"/>
+                                        <Border Background="#4A90D9" CornerRadius="4" Height="8"
+                                                HorizontalAlignment="Left"
+                                                Width="{Binding PhanTramDoanhThu}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,76 @@
+﻿<UserControl x:Class="Tour.View.Staff.UC_TaiKhoan"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Tour.View.Staff"
+             xmlns:vm="clr-namespace:Tour.ViewModel"
+
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.DataContext>
+        <vm:TaiKhoanViewModel/>
+    </UserControl.DataContext>
+    <Grid Background="#ECECEC">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="450"/>
+        </Grid.RowDefinitions>
+
+
+        <!-- CONTENT -->
+        <Grid Margin="10,10,10,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- FORM -->
+            <StackPanel Background="White" Margin="5">
+                <TextBlock Text="Mã tài khoản"/>
+                <TextBox Text="{Binding MaTK, UpdateSourceTrigger=PropertyChanged}" Margin="0,5"/>
+
+                <TextBlock Text="Tên đăng nhập"/>
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,5"/>
+
+                <TextBlock Text="Mật khẩu"/>
+                <PasswordBox Margin="0,5"/>
+
+                <TextBlock Text="Quyền"/>
+                <ComboBox SelectedValue="{Binding Role}" SelectedValuePath="Content" Margin="0,5">
+                    <ComboBoxItem Content="Admin"/>
+                    <ComboBoxItem Content="Nhân viên"/>
+                </ComboBox>
+
+                <TextBlock Text="Trạng thái"/>
+                <ComboBox SelectedValue="{Binding TrangThai}" SelectedValuePath="Content" Margin="0,5">
+                    <ComboBoxItem Content="Hoạt động"/>
+                    <ComboBoxItem Content="Khóa"/>
+                </ComboBox>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <Button Content="Thêm" Command="{Binding AddCommand}" Width="60" Margin="5"/>
+                    <Button Content="Sửa" Command="{Binding UpdateCommand}" Width="60" Margin="5"/>
+                    <Button Content="Xóa" Command="{Binding DeleteCommand}" Width="60" Margin="5"/>
+                    <Button Content="Mới" Command="{Binding ClearCommand}" Width="60" Margin="5"/>
+                </StackPanel>
+            </StackPanel>
+            <!-- DATAGRID -->
+            <DataGrid Grid.Column="1"
+                      ItemsSource="{Binding DanhSachTaiKhoan}"
+                      SelectedItem="{Binding SelectedTaiKhoan}"
+                      AutoGenerateColumns="False"
+                      Margin="10">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã TK" Binding="{Binding MaTK}" Width="*"/>
+                    <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*"/>
+                    <DataGridTextColumn Header="Quyền" Binding="{Binding Role}" Width="*"/>
+                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="*"/>
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Grid>
+    </Grid>
+
+</UserControl>
